@@ -48,7 +48,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const { t } = useLocalization();
   const [pagesDropdownOpen, setPagesDropdownOpen] = useState(false);
-  const [homeDropdownOpen, setHomeDropdownOpen] = useState(false);
 
   const handleOpenCart = onOpenCartDrawer || onOpenCart || (() => {});
   const handleOpenSearch = onOpenSearchModal || onOpenSearch || (() => {});
@@ -99,39 +98,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center space-x-1 xl:space-x-3">
             
-              {/* Home Link with dropdown chevron */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setHomeDropdownOpen(true)}
-              onMouseLeave={() => setHomeDropdownOpen(false)}
+            {/* Home */}
+            <button
+              id="nav-home-btn"
+              onClick={() => onNavigate('home')}
+              className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+                currentPage === 'home' 
+                  ? 'text-[#794AFF]' 
+                  : 'text-[#101828] hover:text-[#794AFF]'
+              }`}
             >
-              <button
-                id="nav-home-btn"
-                onClick={() => onNavigate('home')}
-                className={`flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
-                  currentPage === 'home' 
-                    ? 'text-[#794AFF]' 
-                    : 'text-[#101828] hover:text-[#794AFF]'
-                }`}
-              >
-                <span>{t.nav.home}</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${homeDropdownOpen ? 'rotate-180 text-[#794AFF]' : 'text-gray-400'}`} />
-              </button>
-
-              {homeDropdownOpen && (
-                <div className="absolute left-0 mt-1 w-48 rounded-xl bg-white shadow-xl border border-gray-100 p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <button
-                    onClick={() => {
-                      onNavigate('home');
-                      setHomeDropdownOpen(false);
-                    }}
-                    className="w-full text-left px-3.5 py-2 rounded-lg text-xs font-semibold bg-purple-50 text-[#794AFF] cursor-pointer"
-                  >
-                    Digital Marketing & IT
-                  </button>
-                </div>
-              )}
-            </div>
+              {t.nav.home}
+            </button>
 
             {/* About Us */}
             <button
