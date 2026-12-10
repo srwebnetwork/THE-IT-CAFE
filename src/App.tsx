@@ -45,6 +45,7 @@ import { SearchModal } from './components/Modals/SearchModal';
 import { AuthModal } from './components/Modals/AuthModal';
 import { AuditModal } from './components/Modals/AuditModal';
 import { QuoteModal } from './components/Modals/QuoteModal';
+import { FloatingChatWidgets } from './components/Floating/FloatingChatWidgets';
 
 export default function App() {
   // Navigation State
@@ -711,6 +712,11 @@ export default function App() {
         currentTheme={currentTheme}
         onNewLead={handleAddLead}
       />
+
+      {/* Floating Dual-Side Chat Widgets (Left: WhatsApp, Right: Tawk.to) */}
+      {currentPage !== 'admin-dashboard' && (
+        <FloatingChatWidgets onNewLead={handleAddLead} />
+      )}
 
     </div>
   );

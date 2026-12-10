@@ -119,7 +119,16 @@ export const AboutUsView: React.FC<AboutUsViewProps> = ({
                     />
                     <div>
                       <div className="text-xs uppercase tracking-wider text-purple-300 font-bold">Parent Enterprise</div>
-                      <h4 className="text-xl font-extrabold text-white">SR WEB NETWORK</h4>
+                      <h4 className="text-xl font-extrabold text-white">
+                        <a
+                          href="https://srwebnet.in"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-[#00DF8E] hover:underline transition-colors"
+                        >
+                          SR WEB NETWORK
+                        </a>
+                      </h4>
                     </div>
                   </div>
                   

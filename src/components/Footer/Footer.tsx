@@ -91,7 +91,14 @@ export const Footer: React.FC<FooterProps> = ({
             {/* Copyright / Brand Label matching uploaded image */}
             <div className="text-xs text-gray-500 font-medium pt-1">
               <p>© 2026 All Rights Reserved :-</p>
-              <p className="text-sm font-bold text-[#101828] mt-0.5">SR WEB NETWORK</p>
+              <a
+                href="https://srwebnet.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-sm font-bold text-[#101828] hover:text-[#794AFF] hover:underline transition-colors mt-0.5"
+              >
+                SR WEB NETWORK
+              </a>
             </div>
 
             {/* Real Social Media Icon Buttons - Same Dimensions & Consistent Size */}
