@@ -392,16 +392,22 @@ export default function App() {
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
         currentPage={currentPage}
+        currentTheme={currentTheme}
+        cartCount={cart.reduce((acc, item) => acc + item.quantity, 0)}
+        wishlistCount={wishlist.length}
         onNavigate={navigateTo}
+        onOpenCart={() => {
+          setIsMobileMenuOpen(false);
+          setIsCartDrawerOpen(true);
+        }}
+        onOpenAuth={() => {
+          setIsMobileMenuOpen(false);
+          setIsAuthModalOpen(true);
+        }}
         onOpenQuoteModal={() => {
           setIsMobileMenuOpen(false);
           setIsQuoteModalOpen(true);
         }}
-        onOpenAuthModal={() => {
-          setIsMobileMenuOpen(false);
-          setIsAuthModalOpen(true);
-        }}
-        currentTheme={currentTheme}
       />
 
       {/* Main Routed Page Content */}
@@ -442,6 +448,7 @@ export default function App() {
             />
             <WorkingProcessSection
               currentTheme={currentTheme}
+              onNavigate={navigateTo}
               onOpenQuoteModal={() => setIsQuoteModalOpen(true)}
             />
             <TestimonialSection

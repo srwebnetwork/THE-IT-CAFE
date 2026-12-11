@@ -5,12 +5,14 @@ import { WORKING_PROCESS, COMPANY_INFO } from '../../data/qulandData';
 
 interface WorkingProcessSectionProps {
   currentTheme: ThemeConfig;
-  onNavigate: (page: PageRoute) => void;
+  onNavigate?: (page: PageRoute) => void;
+  onOpenQuoteModal?: () => void;
 }
 
 export const WorkingProcessSection: React.FC<WorkingProcessSectionProps> = ({
   currentTheme,
-  onNavigate
+  onNavigate,
+  onOpenQuoteModal
 }) => {
   return (
     <section id="working-process-section" className="w-full py-16 lg:py-24 bg-white border-b border-gray-100">
@@ -64,7 +66,14 @@ export const WorkingProcessSection: React.FC<WorkingProcessSectionProps> = ({
 
             <div className="pt-2">
               <button
-                onClick={() => onNavigate('contact-us')}
+                type="button"
+                onClick={() => {
+                  if (onNavigate) {
+                    onNavigate('contact-us');
+                  } else if (onOpenQuoteModal) {
+                    onOpenQuoteModal();
+                  }
+                }}
                 className="inline-flex items-center gap-2 text-sm font-bold text-[#794AFF] hover:gap-3 transition-all"
               >
                 <span>Discuss Your Project Process With Us</span>
