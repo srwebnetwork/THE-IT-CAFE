@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { applySiteLanguage } from '../utils/hindiTranslator';
 
 export type LanguageCode = 'en' | 'hi';
 export type CurrencyCode = 'USD' | 'INR';
@@ -164,6 +165,18 @@ export const LocalizationProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   useEffect(() => {
     document.documentElement.lang = language;
+    if (language === 'en') {
+      applySiteLanguage('en');
+      return;
+    }
+
+    const rafId = window.requestAnimationFrame(() => {
+      applySiteLanguage('hi');
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+    };
   }, [language]);
 
   const currentCurrencyConfig =

@@ -25,6 +25,9 @@ declare global {
   }
 }
 
+const TAWK_DIRECT_CHAT_URL =
+  'https://tawk.to/chat/565aa7705ced5f6455f49510/default?layout=modern';
+
 const QUICK_TOPICS = [
   'Web Development',
   'Domain & Hosting',
@@ -301,7 +304,7 @@ export const FloatingChatWidgets: React.FC<FloatingChatWidgetsProps> = ({ onNewL
               {/* Tawk.to Footer */}
               <div className="px-4 py-2 bg-slate-50 border-t border-slate-100 text-center">
                 <a
-                  href="https://www.tawk.to"
+                  href={TAWK_DIRECT_CHAT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[11px] font-medium text-slate-500 hover:text-[#03A84E] transition-colors"

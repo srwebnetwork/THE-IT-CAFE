@@ -1,11 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Check, ChevronDown, ShieldCheck } from 'lucide-react';
+import { Check, ChevronDown, ShieldCheck, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/qulandData';
 import { ThemeConfig, UserProfile, PageRoute } from '../../types';
 import {
   useLocalization,
-  LanguageCode,
-  CurrencyCode
+  LanguageCode
 } from '../../context/LocalizationContext';
 
 interface TopBarProps {
@@ -28,25 +27,17 @@ export const TopBar: React.FC<TopBarProps> = ({
 }) => {
   const {
     language,
-    setLanguage,
-    currency,
-    setCurrency,
-    t
+    setLanguage
   } = useLocalization();
 
-  const [currencyOpen, setCurrencyOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const currencyRef = useRef<HTMLDivElement>(null);
   const langRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdowns on outside click
+  // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (currencyRef.current && !currencyRef.current.contains(e.target as Node)) {
-        setCurrencyOpen(false);
-      }
       if (langRef.current && !langRef.current.contains(e.target as Node)) {
         setLangOpen(false);
       }
@@ -54,12 +45,6 @@ export const TopBar: React.FC<TopBarProps> = ({
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
-
-  const handleSelectCurrency = (code: CurrencyCode) => {
-    setCurrency(code);
-    setCurrencyOpen(false);
-    if (onCurrencyChange) onCurrencyChange(code);
-  };
 
   const handleSelectLang = (code: LanguageCode) => {
     setLanguage(code);
@@ -179,73 +164,27 @@ export const TopBar: React.FC<TopBarProps> = ({
             </span>
           </div>
 
-          {/* Currency & Language Selects matching beta.theitcafe.in layout */}
+          {/* Live Chat & Language Controls */}
           <div className="flex gap-3 items-center mr-[20px] 2xl:mr-[50px] shrink-0">
             
-            {/* Currency Select */}
-            <div
-              id="currency_select_inner"
-              ref={currencyRef}
-              className="relative"
+            {/* Live Chat (Tawk.to) */}
+            <a
+              id="topbar-live-chat-link"
+              href="https://tawk.to/chat/565aa7705ced5f6455f49510/default?layout=modern"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs text-white font-semibold hover:bg-white/20 active:bg-white/30 transition-colors whitespace-nowrap"
+              title="Start Live Chat"
             >
-              <button
-                type="button"
-                id="currency-dropdown-toggle"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setCurrencyOpen((prev) => !prev);
-                  setLangOpen(false);
-                }}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs text-white font-medium hover:bg-white/20 active:bg-white/30 transition-colors focus:outline-none cursor-pointer"
-                aria-expanded={currencyOpen}
-                aria-label="Select Currency"
-              >
-                <span>{currency}</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${currencyOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
-
-              {/* Currency Dropdown Menu with USD and INR */}
-              {currencyOpen && (
-                <div
-                  id="currency-menu-items"
-                  className="absolute top-[calc(100%+6px)] right-0 w-32 rounded-xl bg-white text-gray-800 shadow-2xl border border-gray-200 py-1.5 z-60 animate-in fade-in duration-150"
-                >
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleSelectCurrency('USD');
-                    }}
-                    className={`w-full text-left px-3.5 py-2 text-xs flex items-center justify-between transition-colors cursor-pointer ${
-                      currency === 'USD' ? 'bg-purple-50 text-[#794AFF] font-bold' : 'hover:bg-gray-50 text-gray-700 font-medium'
-                    }`}
-                  >
-                    <span>USD ($)</span>
-                    {currency === 'USD' && <Check className="w-3.5 h-3.5 text-[#794AFF]" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleSelectCurrency('INR');
-                    }}
-                    className={`w-full text-left px-3.5 py-2 text-xs flex items-center justify-between transition-colors cursor-pointer ${
-                      currency === 'INR' ? 'bg-purple-50 text-[#794AFF] font-bold' : 'hover:bg-gray-50 text-gray-700 font-medium'
-                    }`}
-                  >
-                    <span>INR (₹)</span>
-                    {currency === 'INR' && <Check className="w-3.5 h-3.5 text-[#794AFF]" />}
-                  </button>
-                </div>
-              )}
-            </div>
+              <MessageCircle className="w-3.5 h-3.5 text-[#00DF8E]" />
+              <span>Live Chat</span>
+            </a>
 
             {/* Language Select */}
             <div
               id="language_select"
               ref={langRef}
+              data-no-translate="true"
               className="relative"
             >
               <button
@@ -254,13 +193,12 @@ export const TopBar: React.FC<TopBarProps> = ({
                 onClick={(e) => {
                   e.stopPropagation();
                   setLangOpen((prev) => !prev);
-                  setCurrencyOpen(false);
                 }}
                 className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs text-white font-medium hover:bg-white/20 active:bg-white/30 transition-colors focus:outline-none cursor-pointer"
                 aria-expanded={langOpen}
                 aria-label="Select Language"
               >
-                <span>{language === 'hi' ? 'Hindi' : 'English'}</span>
+                <span>{language === 'hi' ? 'हिन्दी' : 'English'}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`}
                 />
@@ -295,7 +233,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                       language === 'hi' ? 'bg-purple-50 text-[#794AFF] font-bold' : 'hover:bg-gray-50 text-gray-700 font-medium'
                     }`}
                   >
-                    <span>Hindi (हिंदी)</span>
+                    <span>हिन्दी (HI)</span>
                     {language === 'hi' && <Check className="w-3.5 h-3.5 text-[#794AFF]" />}
                   </button>
                 </div>

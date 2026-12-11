@@ -12,7 +12,8 @@ import {
   DollarSign,
   Lock,
   ExternalLink,
-  ShieldCheck
+  ShieldCheck,
+  MessageCircle
 } from 'lucide-react';
 import { PageRoute, ThemeConfig } from '../../types';
 import { COMPANY_INFO } from '../../data/qulandData';
@@ -43,7 +44,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
   onOpenAuth,
   onOpenQuoteModal
 }) => {
-  const { language, setLanguage, currency, setCurrency, t } = useLocalization();
+  const { language, setLanguage } = useLocalization();
   const [pagesAccordionOpen, setPagesAccordionOpen] = useState(false);
 
   if (!isOpen) return null;
@@ -97,35 +98,21 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
           </button>
         </div>
 
-        {/* Mobile Language & Currency Switcher Bar */}
+        {/* Mobile Live Chat & Language Bar */}
         <div className="flex items-center justify-between px-4 py-2.5 bg-purple-50/70 border-b border-purple-100 text-xs">
-          {/* Currency (USD / INR only) */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-gray-500 font-medium">Currency:</span>
-            <div className="inline-flex rounded-lg bg-white p-0.5 border border-purple-200">
-              <button
-                type="button"
-                onClick={() => setCurrency('USD')}
-                className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer transition-colors ${
-                  currency === 'USD' ? 'bg-[#794AFF] text-white' : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                USD ($)
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrency('INR')}
-                className={`px-2 py-0.5 rounded-md font-semibold cursor-pointer transition-colors ${
-                  currency === 'INR' ? 'bg-[#794AFF] text-white' : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                INR (₹)
-              </button>
-            </div>
-          </div>
+          {/* Live Chat (Tawk.to) */}
+          <a
+            href="https://tawk.to/chat/565aa7705ced5f6455f49510/default?layout=modern"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#03A84E] hover:bg-[#029243] text-white font-semibold transition-colors whitespace-nowrap"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>Live Chat</span>
+          </a>
 
           {/* Language (English / Hindi only) */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5" data-no-translate="true">
             <div className="inline-flex rounded-lg bg-white p-0.5 border border-purple-200">
               <button
                 type="button"
@@ -134,7 +121,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                   language === 'en' ? 'bg-[#794AFF] text-white' : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
-                EN 🇺🇸
+                EN
               </button>
               <button
                 type="button"
@@ -143,7 +130,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                   language === 'hi' ? 'bg-[#794AFF] text-white' : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
-                HI 🇮🇳
+                हिन्दी
               </button>
             </div>
           </div>
