@@ -69,14 +69,6 @@ export const AiServicesSection: React.FC<AiServicesSectionProps> = ({
               </p>
             </div>
           </div>
-
-          <button
-            onClick={() => onNavigate('services')}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B62FF] hover:text-[#794AFF] transition-colors shrink-0 group self-start sm:self-center"
-          >
-            <span>View All Agency Services</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-          </button>
         </div>
 
         {/* 3 Compact Cards */}

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
-import { ThemeConfig, LeadInquiry } from '../../types';
+import { ThemeConfig, LeadInquiry, ServiceItem } from '../../types';
 import { SERVICES } from '../../data/qulandData';
 
 interface QuoteModalProps {
@@ -8,23 +8,37 @@ interface QuoteModalProps {
   onClose: () => void;
   currentTheme: ThemeConfig;
   onNewLead?: (lead: LeadInquiry) => void;
+  initialService?: string;
+  services?: ServiceItem[];
 }
 
 export const QuoteModal: React.FC<QuoteModalProps> = ({
   isOpen,
   onClose,
   currentTheme,
-  onNewLead
+  onNewLead,
+  initialService,
+  services = SERVICES
 }) => {
+  const defaultService = services[0]?.title || SERVICES[0]?.title || 'Application Hosting';
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    service: SERVICES[0]?.title || 'Application Hosting',
+    service: initialService || defaultService,
     budget: '',
     details: ''
   });
+
+  useEffect(() => {
+    if (isOpen) {
+      setFormData((prev) => ({
+        ...prev,
+        service: initialService || defaultService
+      }));
+    }
+  }, [isOpen, initialService, defaultService]);
 
   if (!isOpen) return null;
 
@@ -58,7 +72,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
         name: '',
         email: '',
         phone: '',
-        service: SERVICES[0]?.title || 'Application Hosting',
+        service: initialService || defaultService,
         budget: '',
         details: ''
       });
@@ -156,17 +170,17 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-[#794AFF] bg-white"
                   >
                     <optgroup label="1. Hosting Solutions">
-                      {SERVICES.filter(s => s.category === 'Hosting').map((s) => (
+                      {services.filter(s => s.category === 'Hosting').map((s) => (
                         <option key={s.id} value={s.title}>{s.title}</option>
                       ))}
                     </optgroup>
                     <optgroup label="2. Digital & Development Services">
-                      {SERVICES.filter(s => s.category === 'Services').map((s) => (
+                      {services.filter(s => s.category === 'Services').map((s) => (
                         <option key={s.id} value={s.title}>{s.title}</option>
                       ))}
                     </optgroup>
                     <optgroup label="3. AI Consultation">
-                      {SERVICES.filter(s => s.category === 'AI Consultation').map((s) => (
+                      {services.filter(s => s.category === 'AI Consultation').map((s) => (
                         <option key={s.id} value={s.title}>{s.title}</option>
                       ))}
                     </optgroup>

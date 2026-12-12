@@ -9,7 +9,7 @@ interface ServiceDetailViewProps {
   service: ServiceItem | null;
   onNavigate: (page: PageRoute) => void;
   onSelectService: (service: ServiceItem) => void;
-  onOpenQuoteModal: () => void;
+  onOpenQuoteModal: (serviceTitle?: string) => void;
   services?: ServiceItem[];
 }
 
@@ -129,7 +129,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               </div>
 
               <button
-                onClick={onOpenQuoteModal}
+                onClick={() => onOpenQuoteModal(service.title)}
                 className="w-full py-3.5 px-4 rounded-xl text-sm font-bold text-white shadow-md hover:opacity-95 flex items-center justify-center gap-2"
                 style={{ backgroundColor: currentTheme.primaryColor }}
               >

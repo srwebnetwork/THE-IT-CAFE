@@ -277,7 +277,13 @@ export default function App() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+  const [quoteInitialService, setQuoteInitialService] = useState<string | undefined>(undefined);
   const [auditTargetUrl, setAuditTargetUrl] = useState('');
+
+  const openQuoteModal = (serviceTitle?: string) => {
+    setQuoteInitialService(serviceTitle);
+    setIsQuoteModalOpen(true);
+  };
 
   // Scroll to top on page change
   const navigateTo = (page: PageRoute) => {
@@ -486,7 +492,7 @@ export default function App() {
               setSelectedService(service);
               navigateTo('service-detail');
             }}
-            onOpenQuoteModal={() => setIsQuoteModalOpen(true)}
+            onOpenQuoteModal={openQuoteModal}
             services={services}
           />
         )}
@@ -497,7 +503,7 @@ export default function App() {
             service={selectedService}
             onNavigate={navigateTo}
             onSelectService={setSelectedService}
-            onOpenQuoteModal={() => setIsQuoteModalOpen(true)}
+            onOpenQuoteModal={openQuoteModal}
             services={services}
           />
         )}
@@ -715,9 +721,14 @@ export default function App() {
       {/* Request Custom Quote Modal */}
       <QuoteModal
         isOpen={isQuoteModalOpen}
-        onClose={() => setIsQuoteModalOpen(false)}
+        onClose={() => {
+          setIsQuoteModalOpen(false);
+          setQuoteInitialService(undefined);
+        }}
         currentTheme={currentTheme}
         onNewLead={handleAddLead}
+        initialService={quoteInitialService}
+        services={services}
       />
 
       {/* Floating Dual-Side Chat Widgets (Left: WhatsApp, Right: Tawk.to) */}

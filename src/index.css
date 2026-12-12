@@ -162,21 +162,19 @@ input[type="submit"],
   background: #94a3b8;
 }
 
-/* Technical Cinematic Scan and Hologram Effects */
+/* Technical Barcode Scanner Laser Sweep Effect */
 @keyframes laser_sweep {
   0% {
-    top: 0%;
-    opacity: 0;
+    top: 4%;
+    opacity: 0.85;
   }
-  15% {
-    opacity: 1;
-  }
-  85% {
+  50% {
+    top: 90%;
     opacity: 1;
   }
   100% {
-    top: 100%;
-    opacity: 0;
+    top: 4%;
+    opacity: 0.85;
   }
 }
 
@@ -199,15 +197,16 @@ input[type="submit"],
 }
 
 .animate-laser-sweep {
-  animation: laser_sweep 2.6s ease-in-out infinite;
+  animation: laser_sweep 3.4s ease-in-out infinite;
+  will-change: top, opacity;
 }
 
 .animate-hud-spin {
-  animation: hud_spin 18s linear infinite;
+  animation: hud_spin 22s linear infinite;
 }
 
 .animate-hud-spin-rev {
-  animation: hud_spin_reverse 24s linear infinite;
+  animation: hud_spin_reverse 28s linear infinite;
 }
 
 /* High-Impact Animated Gradient & Calmed Slow-Blinking Pulsing Effects */
@@ -488,5 +487,493 @@ input[type="submit"],
     transition: none;
   }
 }
+
+/* ==========================================================================
+   GLOBAL DARK MODE THEME (Strictly Scoped to html.dark — Light Mode Untouched)
+   ========================================================================== */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #080c15;
+  color: #e2e8f0;
+}
+
+html.dark #root > div {
+  background-color: #080c15;
+  color: #e2e8f0;
+}
+
+/* --------------------------------------------------------------------------
+   1. TopBar, Sticky Header & Brand Logo
+   -------------------------------------------------------------------------- */
+html.dark #quland-topbar .h1-top-bar {
+  background-color: #0c1220;
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+}
+
+html.dark #main-header {
+  background-color: rgba(10, 15, 27, 0.88);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.65);
+}
+
+html.dark #brand-logo-btn img,
+html.dark #main-footer img[alt*="IT CAFE"],
+html.dark #main-footer img[alt*="Quland"] {
+  filter: brightness(1.08) drop-shadow(0 2px 10px rgba(121, 74, 255, 0.22));
+}
+
+/* --------------------------------------------------------------------------
+   2. Layered Surface Elevation Hierarchy (Canvas -> Band -> Card -> Nested)
+   -------------------------------------------------------------------------- */
+/* Level 0: Primary Deep Obsidian Sections */
+html.dark #hero-section,
+html.dark #about-section,
+html.dark #working-process-section,
+html.dark #blog-section {
+  background-color: #080c15;
+}
+
+/* Subtle executive ambient lighting on Hero in Dark Mode */
+html.dark #hero-section {
+  background-image:
+    radial-gradient(ellipse 55% 45% at 76% 32%, rgba(121, 74, 255, 0.16) 0%, transparent 68%),
+    radial-gradient(ellipse 45% 40% at 18% 18%, rgba(26, 183, 219, 0.10) 0%, transparent 64%);
+}
+
+html.dark #hero-section .from-purple-200\/40 {
+  --tw-gradient-from: rgba(121, 74, 255, 0.22);
+  --tw-gradient-via: rgba(56, 189, 248, 0.14);
+  --tw-gradient-to: rgba(0, 223, 142, 0.12);
+  border-color: rgba(167, 139, 250, 0.22);
+}
+
+/* Level 1: Alternating Band Sections */
+html.dark #home-one-client,
+html.dark #ai-services-compact,
+html.dark #services-section,
+html.dark #testimonial-section {
+  background-color: #0d1322;
+}
+
+/* Partner Logo Strip — crisp bright monochrome logos on dark */
+html.dark #home-one-client img {
+  filter: brightness(0) invert(1);
+  opacity: 0.72;
+}
+
+html.dark #home-one-client a:hover img {
+  opacity: 1;
+}
+
+/* Domain Search Banner — Deep Nocturnal Cobalt Gradient */
+html.dark #domain-search-banner {
+  background: linear-gradient(135deg, #0b1c47 0%, #132a6e 50%, #1d1b54 100%);
+  border-top: 1px solid rgba(96, 165, 250, 0.20);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.20);
+}
+
+html.dark #domain-search-banner form > div {
+  background-color: #0f172a;
+  border-color: rgba(148, 163, 184, 0.26);
+  box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65);
+}
+
+html.dark #domain-search-input {
+  background-color: transparent;
+  border-color: transparent;
+  color: #f8fafc;
+}
+
+html.dark #domain-search-submit-btn {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
+}
+
+html.dark #domain-search-submit-btn:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+}
+
+/* Generic Light Backgrounds -> Elevated Dark Surfaces */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/80,
+html.dark .bg-white\/70 {
+  background-color: #121a2d;
+}
+
+html.dark .bg-\[\#F8FAFC\],
+html.dark .bg-\[\#F9F8FA\],
+html.dark .bg-\[\#FCFBFE\],
+html.dark .bg-\[\#F4F3FE\],
+html.dark .bg-\[\#F6F6F6\],
+html.dark .bg-slate-50,
+html.dark .bg-gray-50 {
+  background-color: #0f1626;
+}
+
+html.dark .bg-gray-100,
+html.dark .bg-slate-100 {
+  background-color: #192338;
+}
+
+html.dark .bg-gray-200,
+html.dark .bg-slate-200 {
+  background-color: #24324d;
+}
+
+/* Elevated Cards inside Dark Sections get distinct Level 2 Depth */
+html.dark section .bg-white,
+html.dark section .bg-\[\#F9F8FA\],
+html.dark #main-header .rounded-2xl.bg-white,
+html.dark #quland-topbar .rounded-xl.bg-white {
+  background-color: #131c31;
+  box-shadow:
+    0 14px 34px -16px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html.dark section .bg-white:hover.hover\:shadow-xl,
+html.dark section .bg-white:hover.hover\:shadow-lg,
+html.dark section .bg-\[\#F9F8FA\]:hover.hover\:bg-white {
+  background-color: #18233c;
+  border-color: rgba(167, 139, 250, 0.34);
+  box-shadow:
+    0 22px 44px -16px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(167, 139, 250, 0.16);
+}
+
+/* Hover States */
+html.dark .hover\:bg-white:hover,
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-100:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-200:hover {
+  background-color: #1e2b45;
+}
+
+/* --------------------------------------------------------------------------
+   3. Luminous Semantic Badge & Chip Tints (Dark Mode)
+   -------------------------------------------------------------------------- */
+html.dark .bg-purple-50,
+html.dark .bg-purple-50\/70,
+html.dark .bg-purple-100 {
+  background-color: rgba(121, 74, 255, 0.16);
+}
+
+html.dark .bg-indigo-50,
+html.dark .bg-blue-50,
+html.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.16);
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-50\/80,
+html.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/70,
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.16);
+}
+
+html.dark .bg-red-50,
+html.dark .bg-red-100,
+html.dark .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.16);
+}
+
+html.dark .bg-cyan-50 {
+  background-color: rgba(6, 182, 212, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   4. Hairline Borders, Dividers & Avatar Rings
+   -------------------------------------------------------------------------- */
+html.dark .border-gray-50,
+html.dark .border-gray-100,
+html.dark .border-gray-100\/90,
+html.dark .border-gray-200,
+html.dark .border-gray-200\/80,
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/90,
+html.dark .border-\[\#e7e8e9\] {
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+html.dark .border-purple-100,
+html.dark .border-purple-100\/60,
+html.dark .border-purple-100\/80,
+html.dark .border-purple-200 {
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+html.dark .border-emerald-100,
+html.dark .border-emerald-100\/80,
+html.dark .border-emerald-200,
+html.dark .border-emerald-200\/50,
+html.dark .border-emerald-200\/70 {
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+html.dark .border-amber-100,
+html.dark .border-amber-100\/80,
+html.dark .border-amber-200 {
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+html.dark .border-red-200,
+html.dark .border-rose-200 {
+  border-color: rgba(251, 113, 133, 0.30);
+}
+
+html.dark .border-blue-100,
+html.dark .border-blue-200 {
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+/* Prevent harsh white frames/rings around dark avatars & thumbnails */
+html.dark .border-white {
+  border-color: #131c31;
+}
+
+html.dark .ring-white {
+  --tw-ring-color: #131c31;
+}
+
+/* --------------------------------------------------------------------------
+   5. Crisp WCAG AA+ Typography & Luminous Accent Contrast
+   -------------------------------------------------------------------------- */
+html.dark .text-\[\#101828\],
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f8fafc;
+}
+
+html.dark .text-gray-700,
+html.dark .text-gray-600,
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #cbd5e1;
+}
+
+html.dark .text-gray-500,
+html.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+html.dark .text-gray-400,
+html.dark .text-slate-400 {
+  color: #94a3b8;
+}
+
+/* Accessible luminous accent text on dark surfaces */
+html.dark .text-\[\#794AFF\] {
+  color: #a78bfa;
+}
+
+html.dark .text-\[\#8B62FF\],
+html.dark .text-\[\#5b2ee6\],
+html.dark .text-purple-600,
+html.dark .text-purple-700 {
+  color: #c4b5fd;
+}
+
+html.dark .text-\[\#0d62fe\],
+html.dark .text-\[\#007AFF\],
+html.dark .text-blue-600,
+html.dark .text-blue-700 {
+  color: #60a5fa;
+}
+
+html.dark .text-emerald-600,
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: #34d399;
+}
+
+html.dark .text-amber-600,
+html.dark .text-amber-700,
+html.dark .text-amber-800 {
+  color: #fbbf24;
+}
+
+html.dark .text-red-600,
+html.dark .text-red-700,
+html.dark .text-red-800,
+html.dark .text-rose-600 {
+  color: #fb7185;
+}
+
+html.dark .hover\:text-\[\#101828\]:hover,
+html.dark .hover\:text-gray-900:hover,
+html.dark .hover\:text-gray-800:hover {
+  color: #ffffff;
+}
+
+html.dark .hover\:text-\[\#794AFF\]:hover,
+html.dark .group:hover .group-hover\:text-\[\#794AFF\] {
+  color: #c4b5fd;
+}
+
+/* Preserve dark text when intentionally placed on bright green accent badges */
+html.dark .bg-\[\#00DF8E\] .text-black,
+html.dark .bg-\[\#00DF8E\]\/90.text-\[\#0f172a\] {
+  color: #0f172a;
+}
+
+/* --------------------------------------------------------------------------
+   6. Inputs, Modals, Drawers & Footer Polish
+   -------------------------------------------------------------------------- */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(121, 74, 255, 0.22);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b;
+}
+
+html.dark #main-footer {
+  background-color: #0a0f1c;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+html.dark #main-footer .bg-white {
+  background-color: #141d31;
+  border-color: rgba(148, 163, 184, 0.20);
+}
+
+html.dark #main-footer a.rounded-full {
+  color: #cbd5e1;
+}
+
+html.dark #main-footer a.rounded-full:hover {
+  color: #ffffff;
+}
+
+/* Dark Scrollbar */
+html.dark ::-webkit-scrollbar-track {
+  background: #080c15;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #27344d;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3b4c6b;
+}
+
+/* --------------------------------------------------------------------------
+   7. Shop Page Dark Obsidian Glassmorphism (Dark Mode Only)
+   -------------------------------------------------------------------------- */
+html.dark #shop-page.shop-glass-canvas {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(121, 74, 255, 0.34) 0%, transparent 44%),
+    radial-gradient(circle at 88% 14%, rgba(6, 182, 212, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 52% 48%, rgba(168, 85, 247, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 16% 84%, rgba(56, 189, 248, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 86% 86%, rgba(99, 102, 241, 0.26) 0%, transparent 46%),
+    linear-gradient(160deg, #070b14 0%, #0b1224 48%, #100b21 100%);
+}
+
+html.dark #shop-page .shop-glass-hero,
+html.dark #shop-page .shop-glass-toolbar {
+  background: linear-gradient(
+    135deg,
+    rgba(22, 31, 54, 0.68) 0%,
+    rgba(15, 23, 42, 0.50) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 56px -20px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+html.dark #shop-page .shop-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 34, 58, 0.68) 0%,
+    rgba(15, 23, 42, 0.48) 56%,
+    rgba(22, 30, 52, 0.58) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 20px 44px -18px rgba(0, 0, 0, 0.60),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+html.dark #shop-page .shop-glass-card:hover {
+  border-color: rgba(167, 139, 250, 0.45);
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 70, 0.78) 0%,
+    rgba(18, 28, 52, 0.58) 56%,
+    rgba(28, 38, 66, 0.68) 100%
+  );
+  box-shadow:
+    0 28px 56px -16px rgba(121, 74, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+html.dark #shop-page .shop-glass-media-frame {
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html.dark #shop-page .shop-glass-chip {
+  background: rgba(30, 41, 59, 0.62);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+html.dark #shop-page .shop-glass-chip:hover {
+  background: rgba(51, 65, 85, 0.78);
+  color: #ffffff;
+}
+
+html.dark #shop-page .shop-glass-input {
+  background: rgba(15, 23, 42, 0.68);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+}
+
+html.dark #shop-page .shop-glass-icon-btn {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #e2e8f0;
+}
+
+html.dark #shop-page .border-white\/60,
+html.dark #shop-page .border-white\/50 {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+
 
 

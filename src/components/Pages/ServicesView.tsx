@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, Sparkles, Filter } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { ThemeConfig, PageRoute, ServiceItem } from '../../types';
 import { SERVICES } from '../../data/qulandData';
 import { PageBanner } from './PageBanner';
@@ -8,7 +8,7 @@ interface ServicesViewProps {
   currentTheme: ThemeConfig;
   onNavigate: (page: PageRoute) => void;
   onSelectService: (service: ServiceItem) => void;
-  onOpenQuoteModal: () => void;
+  onOpenQuoteModal: (serviceTitle?: string) => void;
   services?: ServiceItem[];
 }
 
@@ -25,14 +25,6 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
   const otherServices = services.filter(s => s.category === 'Services');
   const aiServices = services.filter(s => s.category === 'AI Consultation');
   const actualServices = [...hostingServices, ...otherServices, ...aiServices];
-
-  const displayedServices = activeTab === 'all'
-    ? actualServices
-    : activeTab === 'hosting'
-      ? hostingServices
-      : activeTab === 'services'
-        ? otherServices
-        : aiServices;
 
   return (
     <div id="services-page" className="w-full">
@@ -69,7 +61,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
                 : 'bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-100'
             }`}
           >
-            <span>1. Hosting ({hostingServices.length})</span>
+            <span>Hosting ({hostingServices.length})</span>
           </button>
 
           <button
@@ -81,7 +73,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
                 : 'bg-purple-50 text-[#794AFF] hover:bg-purple-100 border border-purple-100'
             }`}
           >
-            <span>2. Services ({otherServices.length})</span>
+            <span>Services ({otherServices.length})</span>
           </button>
 
           <button
@@ -94,20 +86,16 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>3. AI Consultation ({aiServices.length})</span>
+            <span>AI Consultation ({aiServices.length})</span>
           </button>
         </div>
 
-        {/* When 'All' is selected, display with 3 categorized sections */}
-        {activeTab === 'all' ? (
-          <div className="space-y-16">
-            {/* Category 1: Hosting Section */}
+        {/* Display all 3 categorized sections or the chosen category with its section header */}
+        <div className="space-y-16">
+          {(activeTab === 'all' || activeTab === 'hosting') && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-gray-200">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-600 border border-sky-100 text-xs font-bold uppercase tracking-wider mb-2">
-                    <span>Category 1</span>
-                  </div>
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101828]">
                     Hosting Solutions
                   </h2>
@@ -134,19 +122,17 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
                 ))}
               </div>
             </div>
+          )}
 
-            {/* Category 2: Services Section */}
+          {(activeTab === 'all' || activeTab === 'services') && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-gray-200">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-[#794AFF] border border-purple-100 text-xs font-bold uppercase tracking-wider mb-2">
-                    <span>Category 2</span>
-                  </div>
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101828]">
                     Professional Services
                   </h2>
                   <p className="text-sm text-gray-500 mt-1">
-                    Website Designing, App Developement, SEO, Digital Marketing, Adsense / Admob, Payment Gateway / Billing & Graphics Design
+                    Website Designing, App Development, SEO, Digital Marketing, Adsense / Admob, Payment Gateway / Billing & Graphics Design
                   </p>
                 </div>
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-gray-100 text-gray-600 self-start sm:self-auto">
@@ -168,15 +154,12 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
                 ))}
               </div>
             </div>
+          )}
 
-            {/* Category 3: AI Consultation Section */}
+          {(activeTab === 'all' || activeTab === 'ai') && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-gray-200">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 text-xs font-bold uppercase tracking-wider mb-2">
-                    <Sparkles className="w-3 h-3 text-emerald-600" />
-                    <span>Category 3</span>
-                  </div>
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101828]">
                     AI Consultation
                   </h2>
@@ -203,35 +186,8 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
                 ))}
               </div>
             </div>
-          </div>
-        ) : (
-          /* Filtered View (Hosting, Services, or AI Consultation) */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {displayedServices.map((service) => (
-              <ServiceCard
-                key={service.id}
-                service={service}
-                onSelectService={onSelectService}
-                onNavigate={onNavigate}
-                onOpenQuoteModal={onOpenQuoteModal}
-                badgeColor={
-                  service.category === 'Hosting'
-                    ? 'bg-sky-50 text-sky-700 border-sky-200'
-                    : service.category === 'AI Consultation'
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                      : 'bg-purple-50 text-[#794AFF] border-purple-200'
-                }
-                accentColor={
-                  service.category === 'Hosting'
-                    ? '#1AB7DB'
-                    : service.category === 'AI Consultation'
-                      ? '#10B981'
-                      : '#794AFF'
-                }
-              />
-            ))}
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Bottom CTA Banner */}
         <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-[#101828] to-[#161519] text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
@@ -240,7 +196,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
             <p className="text-xs sm:text-sm text-gray-400">Our engineers will construct a dedicated infrastructure & deliverables roadmap tailored to your business.</p>
           </div>
           <button
-            onClick={onOpenQuoteModal}
+            onClick={() => onOpenQuoteModal('Custom Multi-Service Package')}
             className="px-8 py-4 rounded-full text-sm font-bold text-white shadow-md hover:opacity-95 flex-shrink-0 cursor-pointer"
             style={{ backgroundColor: currentTheme.primaryColor }}
           >
@@ -256,7 +212,7 @@ interface ServiceCardProps {
   service: ServiceItem;
   onSelectService: (service: ServiceItem) => void;
   onNavigate: (page: PageRoute) => void;
-  onOpenQuoteModal: () => void;
+  onOpenQuoteModal: (serviceTitle?: string) => void;
   badgeColor: string;
   accentColor: string;
 }
@@ -266,8 +222,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   onSelectService,
   onNavigate,
   onOpenQuoteModal,
-  badgeColor,
-  accentColor
+  badgeColor
 }) => {
   return (
     <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xs hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group transform hover:-translate-y-1">
@@ -321,7 +276,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         </button>
 
         <button
-          onClick={onOpenQuoteModal}
+          onClick={() => onOpenQuoteModal(service.title)}
           className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-gray-50 text-gray-700 hover:bg-gray-100 cursor-pointer"
         >
           Book Service

@@ -153,58 +153,47 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             </div>
 
-            {/* Right Hero Graphic with Technical Cinematic Hover Animatic GIF & Bold Badges */}
-            <div className="lg:col-span-6 relative flex justify-center items-center pt-8 lg:pt-0">
-              <div className="relative w-full max-w-[480px] lg:max-w-[520px] xl:max-w-[580px] 2xl:max-w-[640px] flex items-center justify-center">
+            {/* Right Hero Graphic with Clean Barcode-Style Scan Effect */}
+            <div className="lg:col-span-6 relative flex justify-center items-center pt-6 lg:pt-0">
+              <div className="relative w-full max-w-[460px] lg:max-w-[500px] xl:max-w-[560px] 2xl:max-w-[620px] aspect-square flex items-center justify-center">
                 
-                {/* Ambient tech halo backdrop */}
-                <div className="absolute w-[360px] sm:w-[420px] lg:w-[460px] xl:w-[520px] 2xl:w-[560px] h-[360px] sm:h-[420px] lg:h-[460px] xl:h-[520px] 2xl:h-[560px] rounded-full bg-gradient-to-tr from-purple-200/40 via-sky-100/30 to-emerald-100/30 border border-purple-100/50 -z-10 shadow-lg blur-xs" />
+                {/* Static ambient tech halo backdrop */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-6 sm:inset-8 rounded-full bg-gradient-to-tr from-purple-200/40 via-sky-100/30 to-emerald-100/30 border border-purple-100/50 z-0 shadow-lg blur-xs"
+                />
 
-                {/* Rotating Cyber HUD Rings */}
-                <div className="absolute w-[340px] sm:w-[400px] lg:w-[440px] xl:w-[500px] h-[340px] sm:h-[400px] lg:h-[440px] xl:h-[500px] rounded-full border border-dashed border-[#794AFF]/30 animate-hud-spin pointer-events-none -z-5" />
-                <div className="absolute w-[280px] sm:w-[320px] lg:w-[360px] xl:w-[400px] h-[280px] sm:h-[320px] lg:h-[360px] xl:h-[400px] rounded-full border border-dashed border-[#00DF8E]/30 animate-hud-spin-rev pointer-events-none -z-5" />
-
-                {/* Interactive Technical Container with Hover Cinematic FX */}
-                <div className="group/tech relative w-full flex items-center justify-center cursor-pointer select-none">
+                {/* Static Technical Container with Barcode-Style Scanner Overlay */}
+                <div className="relative w-full h-full flex items-center justify-center select-none z-10">
                   
-                  {/* Modern Tech Vector Hero Illustration */}
+                  {/* Modern Tech Vector Hero Illustration (Static, No Auto-Motion, No Hover Zoom) */}
                   <img
-                    src={COMPANY_INFO.heroMainImg}
+                    src="/tech-vector-hero.png?v=2"
                     alt="Digital Technology Agency Solutions"
                     referrerPolicy="no-referrer"
-                    className="w-full max-w-[420px] lg:max-w-[460px] xl:max-w-[520px] 2xl:max-w-[580px] h-auto object-contain relative z-10 select-none drop-shadow-2xl transition-all duration-700 group-hover/tech:scale-[1.04] group-hover/tech:-translate-y-2 group-hover/tech:drop-shadow-[0_25px_40px_rgba(121,74,255,0.4)]"
+                    className="w-[92%] h-[92%] object-contain relative z-10 select-none drop-shadow-[0_18px_32px_rgba(15,23,42,0.16)]"
                     onError={(e) => {
-                      e.currentTarget.src = '/tech-vector-hero.jpg';
+                      e.currentTarget.src = COMPANY_INFO.heroMainImg;
                     }}
                   />
 
-                  {/* Technical Cinematic Animated GIF Overlay */}
-                  <img
-                    src="/tech-hud-cinematic.gif"
-                    alt="Technical HUD Animation"
+                  {/* Barcode-Style Laser Scan Beam */}
+                  <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 w-full h-full object-contain mix-blend-screen opacity-55 group-hover/tech:opacity-100 group-hover/tech:scale-105 transition-all duration-500 z-15 select-none"
-                  />
-
-                  {/* Sweeping Laser Scan Line with Emerald Neon Glow */}
-                  <div className="pointer-events-none absolute inset-x-8 sm:inset-x-12 z-20 overflow-hidden h-[90%] top-[5%]">
-                    <div className="w-full animate-laser-sweep relative opacity-70 group-hover/tech:opacity-100 transition-opacity duration-300">
-                      <div className="h-[2.5px] w-full bg-gradient-to-r from-transparent via-[#00DF8E] to-transparent shadow-[0_0_16px_#00DF8E]" />
-                      <div className="h-10 w-full bg-gradient-to-t from-transparent via-[#00DF8E]/15 to-transparent" />
+                    className="pointer-events-none absolute inset-x-10 sm:inset-x-14 inset-y-8 z-20 overflow-hidden rounded-2xl"
+                  >
+                    <div className="absolute inset-x-0 top-0 animate-laser-sweep">
+                      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#00DF8E] to-transparent shadow-[0_0_12px_2px_rgba(0,223,142,0.85)]" />
+                      <div className="h-7 w-full bg-gradient-to-b from-[#00DF8E]/20 to-transparent" />
                     </div>
                   </div>
 
-                  {/* High-Tech Viewfinder HUD Corner Brackets */}
-                  <div className="pointer-events-none absolute inset-4 sm:inset-6 z-20">
-                    <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-[#00DF8E] opacity-60 group-hover/tech:opacity-100 group-hover/tech:w-7 group-hover/tech:h-7 group-hover/tech:border-cyan-400 transition-all duration-300" />
-                    <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-[#00DF8E] opacity-60 group-hover/tech:opacity-100 group-hover/tech:w-7 group-hover/tech:h-7 group-hover/tech:border-cyan-400 transition-all duration-300" />
-                    <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-[#00DF8E] opacity-60 group-hover/tech:opacity-100 group-hover/tech:w-7 group-hover/tech:h-7 group-hover/tech:border-cyan-400 transition-all duration-300" />
-                    <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-[#00DF8E] opacity-60 group-hover/tech:opacity-100 group-hover/tech:w-7 group-hover/tech:h-7 group-hover/tech:border-cyan-400 transition-all duration-300" />
-                  </div>
-
-                  {/* Cinematic Glare / Shimmer Pass on Hover */}
-                  <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl z-25">
-                    <div className="w-[180%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full skew-x-[-25deg] group-hover/tech:translate-x-full transition-transform duration-1000 ease-out" />
+                  {/* Static Barcode Scanner Viewfinder Corner Brackets */}
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-5 sm:inset-7 z-20">
+                    <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-[#00DF8E]/70" />
+                    <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-[#00DF8E]/70" />
+                    <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-[#00DF8E]/70" />
+                    <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-[#00DF8E]/70" />
                   </div>
 
                 </div>

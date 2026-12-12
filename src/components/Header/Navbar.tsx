@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   Search, 
   Heart, 
-  ShoppingBag, 
-  Lock, 
+  Sun,
+  Moon,
   Menu, 
   ChevronDown,
   User,
@@ -48,10 +48,32 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const { t } = useLocalization();
   const [pagesDropdownOpen, setPagesDropdownOpen] = useState(false);
+  const [themeMode, setThemeMode] = useState<'light' | 'dark'>(() => {
+    try {
+      const saved = localStorage.getItem('theitcafe_color_mode');
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch {
+      // Fallback to light mode
+    }
+    return 'light';
+  });
 
-  const handleOpenCart = onOpenCartDrawer || onOpenCart || (() => {});
+  useEffect(() => {
+    const isDark = themeMode === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.dataset.theme = themeMode;
+    try {
+      localStorage.setItem('theitcafe_color_mode', themeMode);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [themeMode]);
+
+  const toggleThemeMode = () => {
+    setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   const handleOpenSearch = onOpenSearchModal || onOpenSearch || (() => {});
-  const handleOpenAuth = onOpenAuthModal || onOpenAuth || (() => {});
   const handleToggleMenu = onOpenMobileMenu || onToggleMobileMenu || (() => {});
 
   return (
@@ -258,17 +280,25 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </button>
 
-            {/* Cart Icon */}
+            {/* Dark & Light Mode Theme Switcher */}
             <button
-              id="header-cart-btn"
-              onClick={handleOpenCart}
-              aria-label="Shopping Cart"
-              className="relative p-2 rounded-full text-gray-700 hover:text-[#794AFF] hover:bg-gray-100 transition-colors cursor-pointer"
+              type="button"
+              id="header-theme-toggle-btn"
+              onClick={toggleThemeMode}
+              aria-label={themeMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-pressed={themeMode === 'dark'}
+              title={themeMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className={`relative p-2 rounded-full border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#794AFF] ${
+                themeMode === 'dark'
+                  ? 'bg-slate-800 border-slate-700 text-amber-300 hover:bg-slate-700 hover:text-amber-200'
+                  : 'bg-gray-50 border-gray-200 text-gray-700 hover:text-[#794AFF] hover:bg-purple-50 hover:border-purple-200'
+              }`}
             >
-              <ShoppingBag className="w-5 h-5" />
-              <span className="absolute -top-0.5 -right-0.5 size-4 rounded-full bg-[#794AFF] text-white flex items-center justify-center text-[10px] font-bold">
-                {cartCount}
-              </span>
+              {themeMode === 'dark' ? (
+                <Sun className="w-5 h-5" />
+              ) : (
+                <Moon className="w-5 h-5" />
+              )}
             </button>
 
             {/* Client Login Button (2nd header) - styled with logo "afe" cyan #1AB7DB */}
